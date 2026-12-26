@@ -26,7 +26,7 @@ img{pointer-events:none}
 const s=document.getElementById('s'),z=document.getElementById('z'),f=document.getElementById('f'),faces=[...f.querySelectorAll('.face')];
 for(let i=-6;i<=6;i+=1.5){const e=document.createElement('div');e.className='edge';e.style.transform=`translateZ(${i}px)`;f.appendChild(e);}
 let y=0,x=0,v=0,drag=null,spin=0,raf=0;
-function fit(){const k=Math.max(.4,Math.min(1,(innerWidth-56)/540,(innerHeight-130)/860));s.style.width=540*k+'px';s.style.height=860*k+'px';z.style.transform=`scale(${k})`;}
+function fit(){const k=Math.max(.3,Math.min(.72,(innerWidth*.72)/540,(innerHeight*.72)/860));s.style.width=540*k+'px';s.style.height=860*k+'px';z.style.transform=`scale(${k})`;}
 addEventListener('resize',fit);fit();
 function draw(){f.style.transform=`rotateX(${x}deg) rotateY(${y}deg)`;const back=Math.cos(y*Math.PI/180)<0;faces[0].inert=back;faces[1].inert=!back;}
 function loop(){raf=0;if(drag)return;y+=1+v;v*=.95;x*=.9;draw();run();}
